@@ -1,0 +1,35 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Crear Categoría{% endblock %}
+
+{% block content %}
+    <div class="col-md-8 col-lg-6 mx-auto">
+        <h2 class="mb-4">Crear Categoría</h2>
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="mb-3">
+                    {{ field.label_tag }}
+                    {{ field }}
+                    {% if field.errors %}
+                        <div class="text-danger small mt-1">{{ field.errors }}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <button class="btn btn-primary" type="submit">Guardar</button>
+        </form>
+
+        <hr class="my-4">
+
+        <h3>Categorías existentes</h3>
+        {% if categorias %}
+            <ul class="list-group">
+                {% for cat in categorias %}
+                    <li class="list-group-item">{{ cat.nombre }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No hay categorías aún.</p>
+        {% endif %}
+    </div>
+{% endblock %}

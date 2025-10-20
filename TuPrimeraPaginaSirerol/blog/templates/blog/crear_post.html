@@ -1,0 +1,38 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Crear Post{% endblock %}
+
+{% block content %}
+    <div class="col-md-8 col-lg-7 mx-auto">
+        <h2 class="mb-4">Crear Post</h2>
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="mb-3">
+                    {{ field.label_tag }}
+                    {{ field }}
+                    {% if field.help_text %}
+                        <div class="form-text">{{ field.help_text }}</div>
+                    {% endif %}
+                    {% if field.errors %}
+                        <div class="text-danger small mt-1">{{ field.errors }}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <button class="btn btn-primary" type="submit">Guardar</button>
+        </form>
+
+        <hr class="my-4">
+
+        <h3>Posts recientes</h3>
+        {% if posts %}
+            <ul class="list-group mb-3">
+                {% for p in posts %}
+                    <li class="list-group-item">{{ p.titulo }} <br><small class="text-muted">{{ p.fecha_publicacion }}</small></li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No hay posts aún.</p>
+        {% endif %}
+    </div>
+{% endblock %}

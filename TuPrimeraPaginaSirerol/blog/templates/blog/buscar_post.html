@@ -1,0 +1,48 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Buscar Post{% endblock %}
+
+{% block content %}
+    <div class="col-md-8 col-lg-7 mx-auto">
+        <h2 class="mb-4">Buscar Post por título</h2>
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="mb-3">
+                    {{ field.label_tag }}
+                    {{ field }}
+                </div>
+            {% endfor %}
+            <button class="btn btn-info" type="submit">Buscar</button>
+        </form>
+
+        {% if resultados %}
+            <hr class="my-4">
+            <h3>Resultados:</h3>
+            <ul class="list-group">
+                {% for post in resultados %}
+                    <li class="list-group-item">
+                        <strong>{{ post.titulo }}</strong>
+                        <div><small class="text-muted">{{ post.fecha_publicacion }}</small></div>
+                        <div class="mt-2">{{ post.contenido|linebreaksbr }}</div>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% elif resultados is not none %}
+            <p class="mt-4">No se encontraron resultados.</p>
+        {% endif %}
+
+        <hr class="my-4">
+
+        <h3>Posts recientes</h3>
+        {% if posts %}
+            <ul class="list-group">
+                {% for p in posts %}
+                    <li class="list-group-item">{{ p.titulo }} <br><small class="text-muted">{{ p.fecha_publicacion }}</small></li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No hay posts.</p>
+        {% endif %}
+    </div>
+{% endblock %}
